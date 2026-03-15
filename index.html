@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI로 일하는 방식을 바꿉니다 | 개인 브랜딩</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            background-color: #FAFAFA;
+            color: #1F2937;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Color Variables */
+        :root {
+            --primary: #6366F1;
+            --primary-light: #E0E7FF;
+            --secondary: #F0ABFC;
+            --secondary-light: #F5D9FF;
+            --bg: #FAFAFA;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+            --border-light: #E5E7EB;
+            --white: #FFFFFF;
+        }
+
+        /* Container */
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0;
+            background-color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #6366F1 0%, #A78BFA 100%);
+            color: var(--white);
+            padding: 60px 24px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-name {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            font-weight: 400;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        /* Overview Section */
+        .overview {
+            padding: 48px 24px;
+            background-color: var(--primary-light);
+            border-radius: 24px;
+            margin: -40px 16px 0;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .overview-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .overview-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Topics Section */
+        .topics {
+            padding: 48px 24px;
+            flex-grow: 1;
+        }
+
+        .topics-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 28px;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .topic-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F9FAFB 100%);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 28px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .topic-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .topic-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .topic-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .topic-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 16px 40px rgba(99, 102, 241, 0.12);
+            transform: translateY(-8px);
+        }
+
+        .topic-icon {
+            font-size: 44px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .topic-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .topic-subtitle {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 40px 24px 48px;
+            text-align: center;
+            background: linear-gradient(135deg, #F0ABFC 0%, #E879F9 50%, #C084FC 100%);
+            background-size: 200% 200%;
+            border-radius: 24px;
+            margin: 0 16px;
+            box-shadow: 0 16px 40px rgba(224, 179, 252, 0.2);
+            animation: slideUp 0.8s ease-out 0.4s both;
+        }
+
+        .cta-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--primary);
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 24px rgba(99, 102, 241, 0.3);
+        }
+
+        .cta-button:active {
+            transform: scale(0.98);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 40px 24px;
+            text-align: center;
+            background-color: var(--white);
+            border-top: 1px solid var(--border-light);
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .footer-social {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+            }
+        }
+
+        /* Scroll Animation */
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .scroll-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .container {
+                max-width: 100%;
+                box-shadow: none;
+            }
+
+            .hero {
+                padding: 48px 20px 65px;
+            }
+
+            .hero::before {
+                width: 250px;
+                height: 250px;
+            }
+
+            .hero-name {
+                font-size: 12px;
+            }
+
+            .hero-title {
+                font-size: 26px;
+                line-height: 1.3;
+            }
+
+            .hero-subtitle {
+                font-size: 13px;
+            }
+
+            .overview {
+                margin: -32px 12px 0;
+                padding: 32px 20px;
+                border-radius: 20px;
+            }
+
+            .overview-icon {
+                font-size: 36px;
+                margin-bottom: 12px;
+            }
+
+            .overview-text {
+                font-size: 14px;
+                line-height: 1.6;
+            }
+
+            .topics {
+                padding: 36px 16px;
+            }
+
+            .topics-title {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+
+            .topics-grid {
+                gap: 16px;
+            }
+
+            .topic-card {
+                padding: 22px 16px;
+                border-radius: 16px;
+            }
+
+            .topic-icon {
+                font-size: 40px;
+                margin-bottom: 10px;
+            }
+
+            .topic-title {
+                font-size: 15px;
+                margin-bottom: 6px;
+            }
+
+            .topic-subtitle {
+                font-size: 12px;
+            }
+
+            .cta {
+                margin: 0 12px 32px;
+                padding: 28px 20px 36px;
+                border-radius: 20px;
+            }
+
+            .cta-text {
+                font-size: 15px;
+                margin-bottom: 16px;
+            }
+
+            .cta-button {
+                padding: 12px 30px;
+                font-size: 13px;
+            }
+
+            .footer {
+                padding: 28px 16px;
+            }
+
+            .footer-text {
+                font-size: 12px;
+                margin-bottom: 10px;
+            }
+
+            .footer-social {
+                font-size: 11px;
+                margin-top: 12px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .hero-title {
+                font-size: 24px;
+            }
+
+            .overview {
+                margin: -28px 8px 0;
+                padding: 28px 16px;
+            }
+
+            .overview-text {
+                font-size: 13px;
+            }
+
+            .topics {
+                padding: 32px 12px;
+            }
+
+            .topics-title {
+                font-size: 18px;
+                margin-bottom: 18px;
+            }
+
+            .topic-card {
+                padding: 20px 14px;
+            }
+
+            .cta {
+                margin: 0 8px 28px;
+                padding: 24px 16px 32px;
+            }
+
+            .cta-text {
+                font-size: 14px;
+            }
+
+            .cta-button {
+                padding: 11px 28px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-name">개인 브랜딩</div>
+                <h1 class="hero-title">AI로 일하는 방식을 바꿉니다</h1>
+                <p class="hero-subtitle">실무에 바로 적용 가능한 AI 협업 방법</p>
+            </div>
+        </section>
+
+        <!-- Overview Section -->
+        <section class="overview scroll-fade">
+            <div class="overview-icon">✨</div>
+            <p class="overview-text">
+                <span class="highlight">AI 활용이 막막한 직장인</span>에게 
+                실무에 바로 적용 가능한 AI 협업 방법을 통해, 
+                <span class="highlight">업무 생산성을 극대화</span>하고 
+                <span class="highlight">창의적인 일에 집중</span>하는 즐거움을 제공합니다.
+            </p>
+        </section>
+
+        <!-- Topics Section -->
+        <section class="topics">
+            <h2 class="topics-title scroll-fade">이런 것들을 배워요</h2>
+            <div class="topics-grid">
+                <div class="topic-card scroll-fade">
+                    <span class="topic-icon">⚡</span>
+                    <h3 class="topic-title">AI 워크 스마트</h3>
+                    <p class="topic-subtitle">실전 AI 활용법 & 성공 사례</p>
+                </div>
+
+                <div class="topic-card scroll-fade">
+                    <span class="topic-icon">🤖</span>
+                    <h3 class="topic-title">AI 동료 만들기</h3>
+                    <p class="topic-subtitle">No-code/Low-code 업무 자동화</p>
+                </div>
+
+                <div class="topic-card scroll-fade">
+                    <span class="topic-icon">📊</span>
+                    <h3 class="topic-title">AI로 데이터 인사이트 발견</h3>
+                    <p class="topic-subtitle">데이터 분석 & 시각화</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta scroll-fade">
+            <p class="cta-text">함께 시작할 준비가 되셨나요?</p>
+            <a href="https://forms.gle/GfZnMee6cHgkAh2c6" target="_blank" class="cta-button">☕ 커피챗 신청하기</a>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="footer-text">
+                AI 활용의 막막함을 덜어드리고,<br>
+                업무 생산성을 극대화하는 경험을 함께하세요.
+            </p>
+            <div class="footer-social">
+                © 2026 Personal Branding | AI Collaboration
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Scroll Fade Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const scrollFadeElements = document.querySelectorAll('.scroll-fade');
+        scrollFadeElements.forEach(el => {
+            observer.observe(el);
+        });
+
+        // CTA Button Pulse Animation on Page Load
+        const ctaButton = document.querySelector('.cta-button');
+        if (ctaButton) {
+            setTimeout(() => {
+                ctaButton.style.animation = 'pulse 2s infinite';
+            }, 1000);
+
+            // Remove pulse on interaction and add back on idle
+            let pulseTimeout;
+            ctaButton.addEventListener('mouseenter', () => {
+                clearTimeout(pulseTimeout);
+                ctaButton.style.animation = 'none';
+            });
+
+            ctaButton.addEventListener('mouseleave', () => {
+                ctaButton.style.animation = 'pulse 2s infinite';
+            });
+
+            ctaButton.addEventListener('touchstart', (e) => {
+                clearTimeout(pulseTimeout);
+                ctaButton.style.animation = 'none';
+            });
+
+            ctaButton.addEventListener('touchend', () => {
+                pulseTimeout = setTimeout(() => {
+                    ctaButton.style.animation = 'pulse 2s infinite';
+                }, 300);
+            });
+        }
+
+        // CTA Button Click Handler
+        if (ctaButton) {
+            ctaButton.addEventListener('click', () => {
+                // Link will open in new tab via target="_blank"
+            });
+        }
+
+        // Parallax Effect on Scroll (Optimized for mobile)
+        let ticking = false;
+        let scrolled = 0;
+
+        window.addEventListener('scroll', () => {
+            scrolled = window.scrollY;
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const hero = document.querySelector('.hero');
+                    if (hero) {
+                        hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // Smooth scrolling for mobile
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>
